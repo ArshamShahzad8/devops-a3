@@ -16,4 +16,4 @@ COPY test_app.py .
 # Reports are written here (mounted from the Jenkins workspace)
 RUN mkdir -p /reports && chmod 777 /reports
 
-CMD ["pytest", "-v", "-p", "no:cacheprovider", "--junitxml=/reports/report.xml"]
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "--worker-class", "gthread", "--threads", "4", "--timeout", "60", "app:app"]
