@@ -30,7 +30,7 @@ def driver():
 def test_home_page_loads(driver):
     """TC1: Home page opens and shows the title, heading and input form."""
     driver.get(APP_URL)
-    assert "Wrong Title" in driver.title
+    assert "Notes App" in driver.title
     assert driver.find_element(By.TAG_NAME, "h1").text == "Notes App"
     assert driver.find_element(By.ID, "note-input").is_displayed()
     assert driver.find_element(By.ID, "add-button").is_displayed()
