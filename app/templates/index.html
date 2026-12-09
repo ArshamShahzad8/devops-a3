@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Notes App</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 640px; margin: 40px auto; }
+    form { display: flex; gap: 8px; margin-bottom: 20px; }
+    input { flex: 1; padding: 8px; }
+    button { padding: 8px 16px; }
+    li { padding: 6px 0; border-bottom: 1px solid #ddd; }
+  </style>
+</head>
+<body>
+  <h1>Notes App</h1>
+  <form action="/add" method="post">
+    <input id="note-input" name="content" placeholder="Write a note..." required>
+    <button id="add-button" type="submit">Add</button>
+  </form>
+  <ul id="notes-list">
+    {% for note in notes %}
+    <li class="note-item">{{ note.content }}</li>
+    {% else %}
+    <p id="empty-msg">No notes yet.</p>
+    {% endfor %}
+  </ul>
+</body>
+</html>
